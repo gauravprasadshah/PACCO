@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PACCO Automation - Inventory Management</title>
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:Arial,sans-serif;background:#f1f5f9;color:#110e0d;font-size:16px}
+
+/* HEADER */
+.header{background:#e0410c;color:white;padding:20px 25px}
+.header-content{display:flex;align-items:center;justify-content:space-between;gap:25px;min-height:100px}
+.logo{background:white;border-radius:8px;padding:7px;flex-shrink:0}
+.logo img{width:180px;height:65px;object-fit:contain;display:block}
+.brand{text-align:center;flex:1;min-width:250px}
+.brand h1{font-size:29px;font-weight:bold;margin-bottom:9px}
+.brand p:first-of-type{font-size:25px;font-weight:bold;color:white;margin-top:5px;letter-spacing:.3px}
+.brand p:last-of-type{font-size:19px;font-weight:bold;color:#ffe1c7;margin-top:8px;letter-spacing:.5px}
+.menu-area{display:flex;flex-direction:column;align-items:flex-end;flex-shrink:0}
+.nav-title{color:#ffe1c7;font-size:13px;font-weight:bold;margin-bottom:9px;letter-spacing:1px}
+.navigation{display:flex;justify-content:flex-end;align-items:center;gap:8px}
+.nav-btn{padding:12px 15px;border:0;border-radius:7px;background:transparent;color:white;cursor:pointer;white-space:nowrap;font-size:15px;transition:.2s}
+.nav-btn:hover{background:#d46b03}
+.nav-btn.active{background:#0701af;color:white;font-weight:bold}
+
+/* MAIN CONTENT */
+.content{padding:25px}
+.page{display:none}
+.page.active{display:block}
+.page-heading{margin-bottom:22px}
+.page-heading h2{font-size:25px;margin-bottom:8px}
+.page-heading p{color:#64748b;font-size:16px}
+
+/* DASHBOARD */
+.dashboard-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:17px;margin-bottom:25px}
+.stat-card{padding:22px;border-radius:12px;color:white;box-shadow:0 4px 12px #00000012}
+.stat-card p{font-size:16px;margin:12px 0}
+.stat-card h2{font-size:30px}
+.stat-icon{font-size:27px}
+.blue{background:linear-gradient(135deg,#2563eb,#1e40af)}
+.green{background:linear-gradient(135deg,#10b981,#047857)}
+.red{background:linear-gradient(135deg,#ef4444,#b91c1c)}
+.purple{background:linear-gradient(135deg,#9333ea,#6b21a8)}
+.orange{background:linear-gradient(135deg,#f97316,#c2410c)}
+.pink{background:linear-gradient(135deg,#ec4899,#be185d)}
+
+/* PANELS */
+.panel{background:white;padding:22px;border-radius:12px;border:1px solid #e2e8f0;margin-bottom:22px;box-shadow:0 3px 12px #00000005}
+.panel h3{margin-bottom:18px;font-size:19px}
+#productFormTitle{display:none}
+
+/* FORMS */
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.form-group{margin-bottom:14px}
+label{display:block;font-size:16px;font-weight:bold;margin-bottom:7px}
+input,select,textarea{width:100%;padding:12px;border:1px solid #cbd5e1;border-radius:7px;font-size:16px;outline:none;background:white;font-family:Arial,sans-serif}
+input:focus,select:focus,textarea:focus{border-color:#c76406;box-shadow:0 0 0 2px #fed7aa}
+textarea{min-height:80px;resize:vertical}
+
+/* BUTTONS */
+.btn{padding:11px 17px;background:#d53200;color:white;border:0;border-radius:7px;cursor:pointer;font-weight:bold;font-size:15px;margin:2px}
+.btn:hover{opacity:.85}
+.btn-green{background:#16a34a}
+.btn-red{background:#dc2626}
+.btn-orange{background:#d97706}
+.btn-gray{background:#64748b}
+.btn-small{padding:8px 11px;font-size:13px}
+
+/* TABLE */
+.table-wrapper{width:100%;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:13px;text-align:left;border-bottom:1px solid #e2e8f0;font-size:15px}
+th{background:#eff6ff;color:#200989}
+tbody tr:hover{background:#f8fafc}
+.status{padding:6px 10px;border-radius:20px;font-size:13px;font-weight:bold;white-space:nowrap}
+.normal{color:#166534;background:#dcfce7}
+.low{color:#92400e;background:#fef3c7}
+.out{color:#991b1b;background:#fee2e2}
+.pending{color:#1e40af;background:#dbeafe}
+.search-box{max-width:370px;margin-bottom:15px}
+.empty{text-align:center;color:#64748b;padding:25px}
+[hidden]{display:none!important}
+
+/* ABOUT COMPANY */
+.company-layout{display:grid;grid-template-columns:1.5fr .85fr;gap:25px;align-items:stretch;margin-bottom:25px}
+.company-information{background:white;border:1px solid #e2e8f0;border-radius:12px;padding:25px;box-shadow:0 3px 12px #00000005}
+
+/* FIXED COMPANY INFORMATION BOXES */
+.company-fixed-box{
+    background:#f8fafc;
+    border:1px solid #e2e8f0;
+    border-left:5px solid #c75b03;
+    border-radius:10px;
+    padding:20px;
+    margin-top:16px;
+    line-height:1.8;
+}
+.company-fixed-box h4{
+    color:#c75b03;
+    font-size:18px;
+    margin-bottom:12px;
+}
+.company-fixed-box p{
+    color:#334155;
+    font-size:15px;
+    margin:7px 0;
+    overflow-wrap:anywhere;
+}
+.company-fixed-box strong{color:#1e293b}
+.company-description-box{
+    background:#fffaf5;
+    border-left-color:#16a34a;
+}
+.company-description-box h4{color:#15803d}
+.company-description-box p{white-space:pre-wrap}
+
+/* CHAIRMAN PHOTO */
+.Chairman-section{
+    background:white;
+    border:1px solid #e2e8f0;
+    border-radius:12px;
+    padding:22px;
+    box-shadow:0 3px 12px #00000005;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:flex-start;
+    text-align:center;
+    min-height:450px;
+}
+.Chairman-photo{
+    width:100%;
+    max-width:300px;
+    height:310px;
+    border:2px dashed #cbd5e1;
+    border-radius:10px;
+    background:#f8fafc;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    justify-content:center;
+    overflow:hidden;
+}
+.Chairman-photo img{
+    width:100%;
+    height:100%;
+    object-fit:cover;
+    display:none;
+}
+.photo-placeholder{
+    color:#64748b;
+    font-size:16px;
+    line-height:1.8;
+}
+.chairman-name{
+    margin-top:18px;
+    color:#102b4e;
+    font-size:21px;
+    font-weight:bold;
+}
+.chairman-company{
+    color:#64748b;
+    margin-top:7px;
+    font-size:15px;
+}
+.Chairman-upload{
+    width:100%;
+    max-width:300px;
+    margin-top:18px;
+    text-align:left;
+}
+
+/* COMPANY MAP */
+.company-map{background:white;padding:22px;border:1px solid #e2e8f0;border-radius:12px;margin-bottom:22px;box-shadow:0 3px 12px #00000005}
+.map-container{position:relative;width:100%}
+.map-frame{width:100%;height:430px;border:0;border-radius:10px;display:block}
+.map-company-details{position:absolute;top:18px;left:18px;width:300px;max-width:calc(100% - 36px);background:white;padding:17px;border-radius:10px;box-shadow:0 4px 18px #00000025;z-index:2;border-left:5px solid #c75b03}
+.map-company-details h3{color:#c75b03;font-size:18px;margin-bottom:10px}
+.map-company-details p{font-size:14px;color:#334155;line-height:1.6;margin:5px 0}
+.map-company-details a{color:#c75b03;font-weight:bold;text-decoration:none}
+.map-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:15px}
+.map-link{display:inline-block;padding:12px 17px;border-radius:7px;background:#c75b03;color:white;text-decoration:none;font-size:15px;font-weight:bold}
+.map-link:hover{opacity:.85}
+.map-link.directions{background:#16a34a}
+
+/* RESPONSIVE */
+@media(max-width:1100px){
+.header-content{flex-wrap:wrap;justify-content:center}
+.brand{flex:1}
+.menu-area{width:100%;align-items:center}
+.navigation{justify-content:center;flex-wrap:wrap}
+.nav-title{text-align:center}
+}
+@media(max-width:850px){
+.company-layout{grid-template-columns:1fr}
+.Chairman-section{min-height:350px}
+.Chairman-photo{height:270px}
+}
+@media(max-width:650px){
+.header{padding:15px}
+.header-content{justify-content:center;gap:15px}
+.brand{flex-basis:100%;order:2}
+.logo{order:1}
+.brand h1{font-size:23px}
+.brand p:first-of-type{font-size:21px}
+.brand p:last-of-type{font-size:17px}
+.navigation{width:100%;justify-content:center;gap:5px}
+.nav-btn{padding:10px;font-size:14px}
+.content{padding:13px}
+.form-grid{grid-template-columns:1fr}
+.dashboard-cards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.map-frame{height:380px}
+.map-company-details{top:10px;left:10px;padding:12px;width:260px}
+.map-company-details h3{font-size:16px}
+.map-company-details p{font-size:12px}
+.map-actions{flex-direction:column}
+.map-link{text-align:center}
+}
+@media(max-width:400px){
+.dashboard-cards{grid-template-columns:1fr}
+.nav-btn{font-size:13px;padding:9px}
+}
+</style>
+</head>
+
+<body>
+
+<!-- HEADER -->
+<header class="header">
+<div class="header-content">
+
+    <div class="logo">
+        <img src="https://www.paccoautomation.com/assets/frontend/images/footer-logo.png" alt="PACCO Automation Logo">
+    </div>
+
+    <div class="brand">
+        <h1>Stock Inventory Management System</h1>
+        <p>PACCO Automation India Pvt. Ltd.</p>
+        <p>Warehouse Stock Management</p>
+    </div>
+
+    <div class="menu-area">
+        <div class="nav-title">MAIN MENU</div>
+        <nav class="navigation">
+            <button class="nav-btn active" onclick="showPage('dashboard',this)">🏠 Dashboard</button>
+            <button class="nav-btn" onclick="showPage('stock',this)">📦 About Stock</button>
+            <button class="nav-btn" onclick="showPage('transactions',this)">🔄 Transactions</button>
+            <button class="nav-btn" onclick="showPage('company',this)">🏢 About Company</button>
+        </nav>
+    </div>
+
+</div>
+</header>
+
+<main class="content">
+
+<!-- DASHBOARD -->
+<section class="page active" id="dashboard">
+
+    <div class="page-heading">
+        <h2>Welcome to PACCO Automation 👋</h2>
+        <p>Monitor products, stock availability and warehouse activities.</p>
+    </div>
+
+    <div class="dashboard-cards">
+
+        <div class="stat-card blue">
+            <div class="stat-icon">📦</div>
+            <p>Total Products</p>
+            <h2 id="totalProducts">0</h2>
+        </div>
+
+        <div class="stat-card green">
+            <div class="stat-icon">📥</div>
+            <p>Total Stock Inward</p>
+            <h2 id="totalInward">0</h2>
+        </div>
+
+        <div class="stat-card red">
+            <div class="stat-icon">📤</div>
+            <p>Total Stock Outward</p>
+            <h2 id="totalOutward">0</h2>
+        </div>
+
+        <div class="stat-card purple">
+            <div class="stat-icon">📊</div>
+            <p>Available Stock</p>
+            <h2 id="availableStock">0</h2>
+        </div>
+
+        <div class="stat-card orange">
+            <div class="stat-icon">⚠️</div>
+            <p>Low Stock Products</p>
+            <h2 id="lowStockCount">0</h2>
+        </div>
+
+        <div class="stat-card pink">
+            <div class="stat-icon">❓</div>
+            <p>Quantity Unconfirmed</p>
+            <h2 id="pendingCount">0</h2>
+        </div>
+
+    </div>
+
+    <div class="panel">
+        <h3>📋 Recent Transactions</h3>
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Product</th>
+                        <th>Transaction Type</th>
+                        <th>Quantity</th>
+                    </tr>
+                </thead>
+                <tbody id="recentTransactions"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+<!-- ABOUT COMPANY -->
+<section class="page" id="company">
+
+    <div class="company-layout">
+
+        <!-- FIXED COMPANY DETAILS -->
+        <div class="company-information">
+
+            <h3 style="margin-bottom:20px;">Company Information</h3>
+
+            <div class="company-fixed-box">
+
+                <h4>🏢 Company Details</h4>
+
+                <p>
+                    <strong>Company Name:</strong>
+                    <span id="companyName"></span>
+                </p>
+
+                <p>
+                    <strong>Email Address:</strong>
+                    <span id="companyEmail"></span>
+                </p>
+
+                <p>
+                    <strong>Phone Number:</strong>
+                    <span id="companyPhone"></span>
+                </p>
+
+                <p>
+                    <strong>Website:</strong>
+                    <span id="companyWebsite"></span>
+                </p>
+
+                <p>
+                    <strong>Company Address:</strong>
+                    <span id="companyAddress"></span>
+                </p>
+
+            </div>
+
+            <!-- SEPARATE COMPANY DESCRIPTION BOX -->
+            <div class="company-fixed-box company-description-box">
+
+                <h4>📝 Company Description</h4>
+
+                <p id="companyDescription"></p>
+
+            </div>
+
+        </div>
+
+        <!-- CHAIRMAN PHOTO SECTION -->
+        <div class="Chairman-section">
+
+            <div class="Chairman-photo">
+                <img id="ChairmanImage" alt="Chairman Photo">
+
+                <div class="photo-placeholder" id="photoPlaceholder">
+                    <div style="font-size:55px;">👤</div>
+                    <strong>Chairman Photo</strong>
+                    <p>Photo space reserved</p>
+                </div>
+            </div>
+
+            <h3 class="chairman-name">Chairman</h3>
+
+            <p class="chairman-company">
+                PACCO Automation India Pvt. Ltd.
+            </p>
+
+            <div class="Chairman-upload">
+                <label for="ChairmanPhotoUpload">Upload Chairman Photo</label>
+                <input type="file" id="ChairmanPhotoUpload" accept="image/*">
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- GOOGLE MAP -->
+    <div class="company-map">
+
+        <div class="map-container">
+
+            <iframe
+                id="companyMapFrame"
+                class="map-frame"
+                title="PACCO Automation Company Location"
+                src="https://www.google.com/maps?q=place_id%3AChIJ80GwM9T3qDsR_wf1nh1SqKA&output=embed"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen>
+            </iframe>
+
+            <div class="map-company-details">
+                <h3>📍 PACCO Automation</h3>
+
+                <p>
+                    <strong>Company:</strong><br>
+                    PACCO Automation India Pvt. Ltd.
+                </p>
+
+                <p>
+                    <strong>Address:</strong><br>
+                    21, Lakshven, Sri Raghava Garden,
+                    Gandhi Nagar, Chinnavedampatti,
+                    Coimbatore - 641049,
+                    Tamil Nadu, India.
+                </p>
+
+                <p>
+                    <strong>Website:</strong><br>
+                    <a href="https://www.paccoautomation.com" target="_blank" rel="noopener noreferrer">
+                        www.paccoautomation.com ↗
+                    </a>
+                </p>
+            </div>
+
+        </div>
+
+        <div class="map-actions">
+
+            <a class="map-link"
+               href="https://www.google.com/maps/search/?api=1&query=PACCO%20Automation%20India%20Pvt%20Ltd&query_place_id=ChIJ80GwM9T3qDsR_wf1nh1SqKA"
+               target="_blank" rel="noopener noreferrer">
+                View Exact Company Location on Google Maps ↗
+            </a>
+
+            <a class="map-link directions"
+               href="https://www.google.com/maps/dir/?api=1&destination=PACCO%20Automation%20India%20Pvt%20Ltd&destination_place_id=ChIJ80GwM9T3qDsR_wf1nh1SqKA&travelmode=driving"
+               target="_blank" rel="noopener noreferrer">
+                Get Directions / Start Navigation ↗
+            </a>
+
+        </div>
+
+    </div>
+
+</section>
+
+<!-- ABOUT STOCK -->
+<section class="page" id="stock">
+
+    <div class="page-heading">
+        <h2>Manage Inventory</h2>
+        <p>Manage all PACCO Automation spare parts and inventory.</p>
+    </div>
+
+    <div class="panel">
+
+        <h3 id="productFormTitle">➕ Add New Product</h3>
+
+        <form id="productForm">
+
+            <input type="hidden" id="editProductId">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input id="productName" required placeholder="Enter product name">
+                </div>
+
+                <div class="form-group">
+                    <label>Product Code / SKU *</label>
+                    <input id="productSku" required placeholder="Enter product code">
+                </div>
+
+                <div class="form-group">
+                    <label>Price (₹) *</label>
+                    <input id="productPrice" type="number" min="0" step="0.01" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity *</label>
+                    <input id="productQuantity" type="number" min="0" step="1" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Low Stock Alert Level</label>
+                    <input id="productMinimum" type="number" min="0" step="1" value="5" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Size / Specification</label>
+                    <input id="productSpecification" placeholder="Enter size or specification">
+                </div>
+
+                <div class="form-group">
+                    <label>Warehouse Rack Number</label>
+                    <input id="productRackNumber" placeholder="Enter rack number (e.g. Rack A1)">
+                </div>
+
+                <div class="form-group">
+                    <label>Shelf Number</label>
+                    <input id="productShelfNumber" placeholder="Enter shelf number (e.g. Shelf 2)">
+                </div>
+
+                <div class="form-group">
+                    <label>Bin Location</label>
+                    <input id="productBinLocation" placeholder="Enter bin location (e.g. Bin B05)">
+                </div>
+
+            </div>
+
+            <button class="btn" id="productSubmitButton" type="submit">Add Product</button>
+
+            <button class="btn btn-red" id="cancelEditButton"
+                    type="button" onclick="cancelEdit()" hidden>
+                Cancel
+            </button>
+
+        </form>
+
+    </div>
+
+    <div class="panel">
+
+        <h3>📦 Product List (31 Initial Products)</h3>
+
+        <input class="search-box"
+               id="productSearch"
+               placeholder="🔍 Search product or SKU...">
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>No.</th>
+                        <th>Product Name</th>
+                        <th>SKU</th>
+                        <th>Specification</th>
+                        <th>Warehouse Rack Number</th>
+                        <th>Shelf Number</th>
+                        <th>Bin Location</th>
+                        <th>Price</th>
+                        <th>Quantity</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="productTable"></tbody>
+            </table>
+        </div>
+
+    </div>
+
+</section>
+
+<!-- TRANSACTIONS -->
+<section class="page" id="transactions">
+
+    <div class="page-heading">
+        <h2>Stock Transactions</h2>
+        <p>Record stock received and stock dispatched from the warehouse.</p>
+    </div>
+
+    <div class="panel">
+
+        <h3>🔄 Record Stock Transaction</h3>
+
+        <form id="transactionForm">
+
+            <div class="form-grid">
+
+                <div class="form-group">
+                    <label>Select Product</label>
+                    <select id="transactionProduct" required>
+                        <option value="">Select Product</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Transaction Type</label>
+                    <select id="transactionType" required>
+                        <option value="Inward">Stock Inward</option>
+                        <option value="Outward">Stock Outward</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Quantity</label>
+                    <input id="transactionQuantity" type="number" min="1" step="1" required>
+                </div>
+
+            </div>
+
+            <button class="btn btn-green" type="submit">Save Transaction</button>
+
+        </form>
+    </div>
+
+    <div class="panel">
+        <h3>📋 Transaction History</h3>
+
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Date</th>
+                        <th>Product Name</th>
+                        <th>Type</th>
+                        <th>Quantity</th>
+                    </tr>
+                </thead>
+                <tbody id="transactionTable"></tbody>
+            </table>
+        </div>
+    </div>
+
+</section>
+
+</main>
+
+<script>
+
+/* INITIAL PRODUCTS */
+
+const initialProducts = [
+{id:"PAC001",name:"Middle Gear",sku:"PAC-001",price:0,quantity:73,minimum:5,specification:""},
+{id:"PAC002",name:"Heating Coil / Tube",sku:"PAC-002",price:0,quantity:70,minimum:5,specification:""},
+{id:"PAC003",name:"PP Filter Roller",sku:"PAC-003",price:0,quantity:5,minimum:3,specification:""},
+{id:"PAC004",name:"Teflon Belt",sku:"PAC-004",price:0,quantity:80,minimum:10,specification:""},
+{id:"PAC005",name:"Motor Coupling DY",sku:"PAC-005",price:0,quantity:5,minimum:2,specification:""},
+{id:"PAC006",name:"Hot Bar Sealing",sku:"PAC-006",price:0,quantity:72,minimum:10,specification:"Size: 5 mm"},
+{id:"PAC007",name:"Ink Roller",sku:"PAC-007",price:0,quantity:62,minimum:10,specification:"Size: 36 × 76 mm"},
+{id:"PAC008",name:"FR 900 A Gear Box",sku:"PAC-008",price:0,quantity:4,minimum:2,specification:""},
+{id:"PAC009",name:"Motor",sku:"PAC-009",price:0,quantity:3,minimum:2,specification:""},
+{id:"PAC010",name:"Bush",sku:"PAC-010",price:0,quantity:9,minimum:3,specification:""},
+{id:"PAC011",name:"FR 900 Top Quality Motor Gear Box",sku:"PAC-011",price:0,quantity:5,minimum:2,specification:""},
+{id:"PAC012",name:"Teflon Band Sealer",sku:"PAC-012",price:0,quantity:33,minimum:5,specification:"Size: 76 mm"},
+{id:"PAC013",name:"Cylindrical Metal Conveyor Rollers",sku:"PAC-013",price:0,quantity:8,minimum:2,specification:"QLF: 7680"},
+{id:"PAC014",name:"Green PVC Conveyor Belt",sku:"PAC-014",price:0,quantity:6,minimum:2,specification:""},
+{id:"PAC015",name:"K-Type Thermocouple Temperature Sensor",sku:"PAC-015",price:0,quantity:10,minimum:3,specification:"Size: 7 mm"},
+{id:"PAC016",name:"Rotary Potential Meter",sku:"PAC-016",price:0,quantity:20,minimum:5,specification:""},
+{id:"PAC017",name:"Digital PID Temperature Controller",sku:"PAC-017",price:0,quantity:6,minimum:2,specification:""},
+{id:"PAC018",name:"Motor Speed Controller Board",sku:"PAC-018",price:0,quantity:null,minimum:2,specification:""},
+{id:"PAC019",name:"Stainless Steel Heater",sku:"PAC-019",price:0,quantity:41,minimum:5,specification:""},
+{id:"PAC020",name:"Wiring Block",sku:"PAC-020",price:0,quantity:8,minimum:2,specification:""},
+{id:"PAC021",name:"Brass Heating Block",sku:"PAC-021",price:0,quantity:120,minimum:10,specification:""},
+{id:"PAC022",name:"Brass Heating Block - Upper Block",sku:"PAC-022",price:0,quantity:7,minimum:2,specification:"Upper Block"},
+{id:"PAC023",name:"Belt",sku:"PAC-023",price:0,quantity:8,minimum:2,specification:""},
+{id:"PAC024",name:"Carbon Brush",sku:"PAC-024",price:0,quantity:250,minimum:20,specification:"Unit: Pieces"},
+{id:"PAC025",name:"Adjustment Block",sku:"PAC-025",price:0,quantity:28,minimum:5,specification:""},
+{id:"PAC026",name:"Timer Socket Base",sku:"PAC-026",price:0,quantity:28,minimum:5,specification:""},
+{id:"PAC027",name:"Bimetal Thermal Switches",sku:"PAC-027",price:0,quantity:20,minimum:5,specification:""},
+{id:"PAC028",name:"Nitrogen DY",sku:"PAC-028",price:0,quantity:0,minimum:2,specification:""},
+{id:"PAC029",name:"Flat Roller Stop",sku:"PAC-029",price:0,quantity:20,minimum:5,specification:""},
+{id:"PAC030",name:"Guide Pulley",sku:"PAC-030",price:0,quantity:3,minimum:2,specification:""},
+{id:"PAC031",name:"Cooling Block",sku:"PAC-031",price:0,quantity:29,minimum:5,specification:""}
+];
+
+
+/* LOAD DATA */
+
+function loadData(key,defaultValue){
+    try{
+        const saved=localStorage.getItem(key);
+        return saved===null?defaultValue:JSON.parse(saved);
+    }catch(error){
+        return defaultValue;
+    }
+}
+
+let products=loadData("pacco_day3_products_v2",initialProducts);
+
+products=products.map(product=>({
+    ...product,
+    rackNumber:product.rackNumber||"",
+    shelfNumber:product.shelfNumber||"",
+    binLocation:product.binLocation||""
+}));
+
+let transactions=loadData("pacco_day3_transactions_v2",[]);
+
+let company=loadData("pacco_day3_company_v2",{
+    name:"PACCO Automation India Pvt. Ltd.",
+    email:"",
+    phone:"",
+    website:"https://www.paccoautomation.com",
+    address:"21, Lakshven, Sri Raghava Garden, Gandhi Nagar, Chinnavedampatti, Coimbatore - 641049, Tamil Nadu, India",
+    description:"Industrial automation and packaging solutions."
+});
+
+
+/* SAVE DATA */
+
+function saveAll(){
+    try{
+        localStorage.setItem("pacco_day3_products_v2",JSON.stringify(products));
+        localStorage.setItem("pacco_day3_transactions_v2",JSON.stringify(transactions));
+        localStorage.setItem("pacco_day3_company_v2",JSON.stringify(company));
+        return true;
+    }catch(error){
+        alert("Unable to save. Browser storage may be full.");
+        return false;
+    }
+}
+
+
+/* HELPERS */
+
+function escapeHTML(value){
+    return String(value??"").replace(/[&<>"']/g,function(c){
+        return {
+            "&":"&amp;",
+            "<":"&lt;",
+            ">":"&gt;",
+            '"':"&quot;",
+            "'":"&#039;"
+        }[c];
+    });
+}
+
+function money(value){
+    return "₹"+Number(value||0).toLocaleString("en-IN",{
+        minimumFractionDigits:2,
+        maximumFractionDigits:2
+    });
+}
+
+function currentDate(){
+    return new Date().toLocaleString("en-IN");
+}
+
+function emptyRow(message,columns){
+    return `<tr><td colspan="${columns}" class="empty">${escapeHTML(message)}</td></tr>`;
+}
+
+
+/* NAVIGATION */
+
+function showPage(pageId,button){
+
+    document.querySelectorAll(".page").forEach(page=>{
+        page.classList.remove("active");
+    });
+
+    document.querySelectorAll(".nav-btn").forEach(btn=>{
+        btn.classList.remove("active");
+    });
+
+    const page=document.getElementById(pageId);
+    if(!page)return;
+
+    page.classList.add("active");
+    button.classList.add("active");
+}
+
+
+/* PRODUCT STATUS */
+
+function getStatus(product){
+
+    if(product.quantity===null || product.quantity===undefined){
+        return '<span class="status pending">Unconfirmed</span>';
+    }
+
+    if(product.quantity===0){
+        return '<span class="status out">Out of Stock</span>';
+    }
+
+    if(product.quantity<=Number(product.minimum)){
+        return '<span class="status low">Low Stock</span>';
+    }
+
+    return '<span class="status normal">Available</span>';
+}
+
+
+/* PRODUCT TABLE */
+
+function renderProducts(){
+
+    const table=document.getElementById("productTable");
+    const search=document.getElementById("productSearch").value.toLowerCase();
+
+    const filtered=products.filter(p=>
+        p.name.toLowerCase().includes(search) ||
+        p.sku.toLowerCase().includes(search) ||
+        (p.rackNumber||"").toLowerCase().includes(search) ||
+        (p.shelfNumber||"").toLowerCase().includes(search) ||
+        (p.binLocation||"").toLowerCase().includes(search)
+    );
+
+    if(filtered.length===0){
+        table.innerHTML=emptyRow("No products found.",11);
+        return;
+    }
+
+    table.innerHTML=filtered.map((p,index)=>`
+
+        <tr>
+            <td>${index+1}</td>
+            <td><strong>${escapeHTML(p.name)}</strong></td>
+            <td>${escapeHTML(p.sku)}</td>
+            <td>${escapeHTML(p.specification||"-")}</td>
+            <td>${escapeHTML(p.rackNumber||"-")}</td>
+            <td>${escapeHTML(p.shelfNumber||"-")}</td>
+            <td>${escapeHTML(p.binLocation||"-")}</td>
+            <td>${money(p.price)}</td>
+            <td>${p.quantity===null?"Not Confirmed":p.quantity}</td>
+            <td>${getStatus(p)}</td>
+            <td>
+                <button class="btn btn-orange btn-small" onclick="editProduct('${p.id}')">Edit</button>
+                <button class="btn btn-red btn-small" onclick="deleteProduct('${p.id}')">Delete</button>
+            </td>
+        </tr>
+
+    `).join("");
+}
+
+
+/* ADD / EDIT PRODUCT */
+
+document.getElementById("productForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const editId=document.getElementById("editProductId").value;
+
+    const name=document.getElementById("productName").value.trim();
+    const sku=document.getElementById("productSku").value.trim();
+
+    const price=Number(document.getElementById("productPrice").value);
+    const quantity=Number(document.getElementById("productQuantity").value);
+    const minimum=Number(document.getElementById("productMinimum").value);
+
+    const specification=document.getElementById("productSpecification").value.trim();
+
+    const rackNumber=document.getElementById("productRackNumber").value.trim();
+    const shelfNumber=document.getElementById("productShelfNumber").value.trim();
+    const binLocation=document.getElementById("productBinLocation").value.trim();
+
+    if(!name||!sku||price<0||quantity<0||minimum<0){
+        alert("Please enter valid product details.");
+        return;
+    }
+
+    if(products.some(p=>p.sku.toLowerCase()===sku.toLowerCase()&&p.id!==editId)){
+        alert("This SKU already exists.");
+        return;
+    }
+
+    if(editId){
+
+        const product=products.find(p=>p.id===editId);
+        if(!product)return;
+
+        product.name=name;
+        product.sku=sku;
+        product.price=price;
+        product.quantity=quantity;
+        product.minimum=minimum;
+        product.specification=specification;
+        product.rackNumber=rackNumber;
+        product.shelfNumber=shelfNumber;
+        product.binLocation=binLocation;
+
+        alert("Product updated successfully!");
+
+    }else{
+
+        products.push({
+            id:"PAC"+Date.now(),
+            name,
+            sku,
+            price,
+            quantity,
+            minimum,
+            specification,
+            rackNumber,
+            shelfNumber,
+            binLocation
+        });
+
+        alert("Product added successfully!");
+    }
+
+    if(!saveAll())return;
+
+    this.reset();
+
+    document.getElementById("editProductId").value="";
+    document.getElementById("productMinimum").value=5;
+    document.getElementById("productFormTitle").textContent="➕ Add New Product";
+    document.getElementById("productSubmitButton").textContent="Add Product";
+    document.getElementById("cancelEditButton").hidden=true;
+
+    renderAll();
+
+});
+
+
+/* EDIT PRODUCT */
+
+function editProduct(id){
+
+    const p=products.find(product=>product.id===id);
+    if(!p)return;
+
+    document.getElementById("editProductId").value=p.id;
+    document.getElementById("productName").value=p.name;
+    document.getElementById("productSku").value=p.sku;
+    document.getElementById("productPrice").value=p.price;
+    document.getElementById("productQuantity").value=p.quantity??"";
+    document.getElementById("productMinimum").value=p.minimum;
+    document.getElementById("productSpecification").value=p.specification||"";
+
+    document.getElementById("productRackNumber").value=p.rackNumber||"";
+    document.getElementById("productShelfNumber").value=p.shelfNumber||"";
+    document.getElementById("productBinLocation").value=p.binLocation||"";
+
+    document.getElementById("productFormTitle").textContent="✏️ Edit Product";
+    document.getElementById("productSubmitButton").textContent="Update Product";
+    document.getElementById("cancelEditButton").hidden=false;
+
+    document.getElementById("productForm").scrollIntoView({
+        behavior:"smooth"
+    });
+}
+
+
+/* CANCEL EDIT */
+
+function cancelEdit(){
+
+    document.getElementById("productForm").reset();
+
+    document.getElementById("editProductId").value="";
+    document.getElementById("productMinimum").value=5;
+
+    document.getElementById("productFormTitle").textContent="➕ Add New Product";
+    document.getElementById("productSubmitButton").textContent="Add Product";
+    document.getElementById("cancelEditButton").hidden=true;
+}
+
+
+/* DELETE PRODUCT */
+
+function deleteProduct(id){
+
+    const p=products.find(product=>product.id===id);
+    if(!p)return;
+
+    if(!confirm("Are you sure you want to delete "+p.name+"?")){
+        return;
+    }
+
+    products=products.filter(product=>product.id!==id);
+
+    if(!saveAll())return;
+
+    renderAll();
+}
+
+
+/* PRODUCT SEARCH */
+
+document.getElementById("productSearch").addEventListener("input",renderProducts);
+
+
+/* TRANSACTION PRODUCT OPTIONS */
+
+function renderTransactionOptions(){
+
+    const select=document.getElementById("transactionProduct");
+    const previous=select.value;
+
+    select.innerHTML='<option value="">Select Product</option>';
+
+    products.forEach(p=>{
+
+        const option=document.createElement("option");
+
+        option.value=p.id;
+        option.textContent=p.name+" ("+p.sku+")";
+
+        if(p.quantity===null){
+            option.disabled=true;
+            option.textContent+=" - Quantity Unconfirmed";
+        }
+
+        select.appendChild(option);
+
+    });
+
+    if(products.some(p=>p.id===previous&&p.quantity!==null)){
+        select.value=previous;
+    }
+}
+
+
+/* RECORD TRANSACTION */
+
+document.getElementById("transactionForm").addEventListener("submit",function(e){
+
+    e.preventDefault();
+
+    const productId=document.getElementById("transactionProduct").value;
+    const type=document.getElementById("transactionType").value;
+    const quantity=Number(document.getElementById("transactionQuantity").value);
+
+    const product=products.find(p=>p.id===productId);
+
+    if(!product){
+        alert("Please select a valid product.");
+        return;
+    }
+
+    if(!Number.isInteger(quantity)||quantity<=0){
+        alert("Enter a valid quantity.");
+        return;
+    }
+
+    if(product.quantity===null){
+        alert("Please confirm the current stock quantity first.");
+        return;
+    }
+
+    if(type==="Outward"&&quantity>product.quantity){
+        alert("Insufficient stock! Available quantity: "+product.quantity);
+        return;
+    }
+
+    if(type==="Inward"){
+        product.quantity+=quantity;
+    }else{
+        product.quantity-=quantity;
+    }
+
+    transactions.unshift({
+        id:Date.now(),
+        date:currentDate(),
+        productId:product.id,
+        productName:product.name,
+        type:type,
+        quantity:quantity
+    });
+
+    if(!saveAll())return;
+
+    this.reset();
+
+    alert("Stock transaction recorded successfully!");
+
+    renderAll();
+
+});
+
+
+/* TRANSACTION HISTORY */
+
+function renderTransactions(){
+
+    const table=document.getElementById("transactionTable");
+    const recent=document.getElementById("recentTransactions");
+
+    if(transactions.length===0){
+
+        table.innerHTML=emptyRow("No transactions recorded yet.",4);
+        recent.innerHTML=emptyRow("No recent transactions.",4);
+
+        return;
+    }
+
+    table.innerHTML=transactions.map(t=>`
+
+        <tr>
+            <td>${escapeHTML(t.date)}</td>
+            <td>${escapeHTML(t.productName)}</td>
+            <td>
+                <span class="status ${t.type==="Inward"?"normal":"out"}">
+                    ${t.type==="Inward"?"Stock Inward":"Stock Outward"}
+                </span>
+            </td>
+            <td>${t.quantity}</td>
+        </tr>
+
+    `).join("");
+
+    recent.innerHTML=transactions.slice(0,5).map(t=>`
+
+        <tr>
+            <td>${escapeHTML(t.date)}</td>
+            <td>${escapeHTML(t.productName)}</td>
+            <td>${escapeHTML(t.type)}</td>
+            <td>${t.quantity}</td>
+        </tr>
+
+    `).join("");
+
+}
+
+
+/* DASHBOARD STATISTICS */
+
+function renderDashboard(){
+
+    const totalProducts=products.length;
+
+    const totalInward=transactions
+        .filter(t=>t.type==="Inward")
+        .reduce((sum,t)=>sum+t.quantity,0);
+
+    const totalOutward=transactions
+        .filter(t=>t.type==="Outward")
+        .reduce((sum,t)=>sum+t.quantity,0);
+
+    const availableStock=products
+        .reduce((sum,p)=>sum+(p.quantity===null?0:p.quantity),0);
+
+    const lowStock=products.filter(p=>
+        p.quantity!==null&&p.quantity>0&&p.quantity<=p.minimum
+    ).length;
+
+    const pending=products.filter(p=>
+        p.quantity===null
+    ).length;
+
+    document.getElementById("totalProducts").textContent=totalProducts;
+    document.getElementById("totalInward").textContent=totalInward;
+    document.getElementById("totalOutward").textContent=totalOutward;
+    document.getElementById("availableStock").textContent=availableStock;
+    document.getElementById("lowStockCount").textContent=lowStock;
+    document.getElementById("pendingCount").textContent=pending;
+}
+
+
+/* COMPANY DETAILS - DISPLAY ONLY */
+
+function renderCompany(){
+
+    document.getElementById("companyName").textContent=company.name||"";
+    document.getElementById("companyEmail").textContent=company.email||"Not provided";
+    document.getElementById("companyPhone").textContent=company.phone||"Not provided";
+    document.getElementById("companyWebsite").textContent=company.website||"";
+    document.getElementById("companyAddress").textContent=company.address||"";
+    document.getElementById("companyDescription").textContent=company.description||"";
+}
+
+
+/* CHAIRMAN PHOTO UPLOAD */
+
+function loadDirectorPhoto(){
+
+    const savedPhoto=localStorage.getItem("pacco_director_photo");
+
+    const image=document.getElementById("ChairmanImage");
+    const placeholder=document.getElementById("photoPlaceholder");
+
+    if(savedPhoto){
+        image.src=savedPhoto;
+        image.style.display="block";
+        placeholder.style.display="none";
+    }else{
+        image.style.display="none";
+        placeholder.style.display="flex";
+    }
+}
+
+document.getElementById("ChairmanPhotoUpload").addEventListener("change",function(){
+
+    const file=this.files[0];
+
+    if(!file)return;
+
+    if(!file.type.startsWith("image/")){
+        alert("Please select a valid image.");
+        this.value="";
+        return;
+    }
+
+    if(file.size>2*1024*1024){
+        alert("Please select an image smaller than 2 MB.");
+        this.value="";
+        return;
+    }
+
+    const reader=new FileReader();
+
+    reader.onload=function(e){
+
+        try{
+
+            localStorage.setItem(
+                "pacco_director_photo",
+                e.target.result
+            );
+
+            loadDirectorPhoto();
+
+            alert("Chairman photo uploaded successfully!");
+
+        }catch(error){
+
+            alert("Unable to save photo. Browser storage may be full.");
+
+        }
+
+    };
+
+    reader.readAsDataURL(file);
+
+});
+
+
+/* RENDER ALL */
+
+function renderAll(){
+
+    renderProducts();
+    renderTransactions();
+    renderDashboard();
+    renderTransactionOptions();
+    renderCompany();
+
+}
+
+
+/* INITIALIZE WEBSITE */
+
+renderAll();
+loadDirectorPhoto();
+
+</script>
+
+</body>
+</html>
